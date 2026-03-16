@@ -1,0 +1,25 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ResearchHub
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: 1212
+    ports:
+      - 5432:5432  # make sure you don't have another container running on DB_PORT
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${ResearchHub} -U $${root}"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+    attach: false
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
